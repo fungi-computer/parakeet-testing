@@ -1,5 +1,13 @@
 # @fungi.computer/parakeet-testing
 
+## 0.2.91
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/whistle@0.4.0
+  - @fungi.computer/shiitake@0.24.13
+
 ## 0.2.90
 
 ### Patch Changes
