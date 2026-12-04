@@ -1,11 +1,9 @@
 import type {
   SessionActivity,
   SessionExtensionSlots,
-} from "@fungi.computer/shiitake/client";
-import {
-  parseExtensionJson,
-  type Json,
-} from "@fungi.computer/shiitake/extensions";
+} from "@fungi.computer/session-wire";
+import { parseExtensionJson } from "@fungi.computer/shiitake/extensions";
+import { type Json } from "@fungi.computer/session-wire/extensions";
 import type { WhistlePrompt } from "@fungi.computer/whistle";
 import type { WhistleCatalogV1 } from "@fungi.computer/whistle/catalog";
 import { parsePrompt } from "@fungi.computer/whistle/wire";
