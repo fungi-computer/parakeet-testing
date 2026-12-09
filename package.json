@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/parakeet-testing",
-  "version": "0.3.18",
+  "version": "0.3.19",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Test-only garden extension and slash-parity fixtures for a typed Shiitake Session, shared by every Parakeet-protocol renderer's tests",
   "type": "module",
@@ -24,10 +24,10 @@
     "clean": "node --input-type=module --eval \"import { rm } from 'node:fs/promises'; await rm('dist', { recursive: true, force: true });\""
   },
   "dependencies": {
-    "@fungi.computer/shiitake": "0.25.18",
+    "@fungi.computer/shiitake": "0.25.19",
     "@fungi.computer/whistle": "0.4.0",
     "zod": "4.4.3",
-    "@fungi.computer/session-wire": "0.0.15"
+    "@fungi.computer/session-wire": "0.0.16"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
