@@ -1,5 +1,13 @@
 # @fungi.computer/parakeet-testing
 
+## 0.3.58
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/shiitake@0.25.58
+  - @fungi.computer/session-wire@0.0.54
+
 ## 0.3.57
 
 ### Patch Changes
