@@ -171,7 +171,6 @@ export type AwaitingFixtureState = Readonly<{
 export type AwaitingFixture = Readonly<{
   /** What the fixture shows, for test names. */
   name: string;
-  kind: "question" | "approval";
   prompt: Extract<WhistlePrompt, { type: "decision" }>;
   state: AwaitingFixtureState;
   /** One-based place among all waiting decisions. */
@@ -225,38 +224,6 @@ const deliverables = decision({
   },
 });
 
-const approval = decision({
-  message: "Allow `git add hello.js`?",
-  summary: "Research Agent wants to run this outside the sandbox, as you.",
-  facts: [
-    { label: "Folder", value: "~/src/garden" },
-    { label: "Why", value: "“Git metadata is read-only”" },
-  ],
-  options: [
-    { value: "approve", label: "Approve once" },
-    { value: "always", label: "Always allow “git add” in this project…" },
-    { value: "deny", label: "Deny" },
-  ],
-  other: {
-    label: "Deny and say why…",
-    placeholder: "A short reason for the Agent (optional)",
-    maxLength: 512,
-    blank: "deny",
-  },
-});
-
-const confirmation = decision({
-  message: "Always allow “git add” in this project?",
-  summary:
-    "Git hooks in this project can run code as you, and this Agent can add hooks.",
-  body: "Any Workspace Agent here can then run `git add …` without asking.",
-  options: [
-    { value: "back", label: "Back" },
-    { value: "always-allow", label: "Always allow “git add” and run it now" },
-  ],
-  escape: "back",
-});
-
 const start: AwaitingFixtureState = {
   highlight: 0,
   toggled: new Set(),
@@ -272,7 +239,6 @@ const start: AwaitingFixtureState = {
 export const awaitingFixtures: readonly AwaitingFixture[] = [
   {
     name: "single",
-    kind: "question",
     prompt: storage,
     state: start,
     position: 1,
@@ -280,7 +246,6 @@ export const awaitingFixtures: readonly AwaitingFixture[] = [
   },
   {
     name: "multiple toggled",
-    kind: "question",
     prompt: deliverables,
     state: { ...start, highlight: 2, toggled: new Set(["Docs", "Examples"]) },
     position: 1,
@@ -288,7 +253,6 @@ export const awaitingFixtures: readonly AwaitingFixture[] = [
   },
   {
     name: "other typing",
-    kind: "question",
     prompt: storage,
     state: { ...start, highlight: 2, other: "MySQL", phase: "other" },
     position: 1,
@@ -296,7 +260,6 @@ export const awaitingFixtures: readonly AwaitingFixture[] = [
   },
   {
     name: "2 of 3",
-    kind: "question",
     prompt: storage,
     state: { ...start, highlight: 1 },
     position: 2,
@@ -304,7 +267,6 @@ export const awaitingFixtures: readonly AwaitingFixture[] = [
   },
   {
     name: "sending",
-    kind: "question",
     prompt: storage,
     state: { ...start, phase: "sending" },
     position: 1,
@@ -312,40 +274,11 @@ export const awaitingFixtures: readonly AwaitingFixture[] = [
   },
   {
     name: "refused",
-    kind: "question",
     prompt: storage,
     state: {
       ...start,
       phase: "refused",
       refusal: "That question is already closed.",
-    },
-    position: 1,
-    total: 1,
-  },
-  {
-    name: "approval",
-    kind: "approval",
-    prompt: approval,
-    state: start,
-    position: 1,
-    total: 1,
-  },
-  {
-    name: "approval confirm",
-    kind: "approval",
-    prompt: confirmation,
-    state: start,
-    position: 1,
-    total: 2,
-  },
-  {
-    name: "approval refused",
-    kind: "approval",
-    prompt: approval,
-    state: {
-      ...start,
-      phase: "refused",
-      refusal: "This request changed. Look again before answering.",
     },
     position: 1,
     total: 1,

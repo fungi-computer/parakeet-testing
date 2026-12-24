@@ -1,5 +1,23 @@
 # @fungi.computer/parakeet-testing
 
+## 0.4.0
+
+### Minor Changes
+
+- Changes since 0.3.89:
+
+  - fix(parakeet): let the first click into Grove approve
+  - feat(approvals): show the whole request above the message box
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.0.86
+  - @fungi.computer/shiitake@0.30.0
+  - @fungi.computer/whistle@0.7.0
+
 ## 0.3.89
 
 ### Patch Changes

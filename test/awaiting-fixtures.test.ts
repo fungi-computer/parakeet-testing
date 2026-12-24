@@ -11,9 +11,6 @@ it("holds every moment a renderer must draw, each a valid decision prompt", () =
     "2 of 3",
     "sending",
     "refused",
-    "approval",
-    "approval confirm",
-    "approval refused",
   ]);
   for (const fixture of awaitingFixtures) {
     expect(parsePrompt(fixture.prompt)).toEqual(fixture.prompt);

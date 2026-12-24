@@ -43,7 +43,6 @@ The state of one decision a fixture holds, shaped like the Parakeet reducer's.
 ```ts
 type AwaitingFixture = Readonly<{
   name: string;
-  kind: "question" | "approval";
   prompt: Extract<
     WhistlePrompt,
     {
