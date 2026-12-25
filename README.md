@@ -104,8 +104,7 @@ fixtures; it does not prove every renderer uses them correctly.
 
 These fixtures model a small extension and a fixed completion flow. They do not
 provide production Session state, execute real tools, or replace tests of a
-renderer's own input, completion, and dispatch behavior. The package is not
-packed for publication.
+renderer's own input, completion, and dispatch behavior.
 
 ## Contribute and license
 

@@ -1,5 +1,20 @@
 # @fungi.computer/parakeet-testing
 
+## 0.4.2
+
+### Patch Changes
+
+- Changes since 0.4.1:
+
+  - fix(parakeet-testing): drop the unpublished note from the README
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.1.1
+  - @fungi.computer/shiitake@0.31.1
+  - @fungi.computer/whistle@0.7.1
+
 ## 0.4.1
 
 ### Patch Changes
