@@ -1,5 +1,12 @@
 # @fungi.computer/parakeet-testing
 
+## 0.4.15
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/shiitake@0.33.7
+
 ## 0.4.14
 
 ### Patch Changes
